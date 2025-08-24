@@ -57,7 +57,9 @@ export async function POST(request: Request) {
     await safe(workflowRepository.selectExecuteAbility(session.user.id))
       .ifOk((tools) => {
         tools.forEach((tool) => {
-          toolNames.add(tool.name);
+          if (tool.name) {
+            toolNames.add(tool.name);
+          }
         });
       })
       .unwrap();

@@ -130,105 +130,109 @@ export default function SignUpPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="flex flex-col gap-2">
-            {step === 1 && (
-              <div className={cn("flex flex-col gap-2")}>
-                <Label htmlFor="email">Email</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  placeholder="mcp@example.com"
-                  disabled={isLoading}
-                  autoFocus
-                  value={formData.email}
-                  onKeyDown={(e) => {
-                    if (
-                      e.key === "Enter" &&
-                      e.nativeEvent.isComposing === false
-                    ) {
-                      successEmailStep();
-                    }
-                  }}
-                  onChange={(e) => setFormData({ email: e.target.value })}
-                  required
-                />
-              </div>
-            )}
-            {step === 2 && (
-              <div className={cn("flex flex-col gap-2")}>
-                <Label htmlFor="name">Full Name</Label>
-                <Input
-                  id="name"
-                  type="text"
-                  placeholder="Cgoing"
-                  disabled={isLoading}
-                  autoFocus
-                  value={formData.name}
-                  onKeyDown={(e) => {
-                    if (
-                      e.key === "Enter" &&
-                      e.nativeEvent.isComposing === false
-                    ) {
-                      successNameStep();
-                    }
-                  }}
-                  onChange={(e) => setFormData({ name: e.target.value })}
-                  required
-                />
-              </div>
-            )}
-            {step === 3 && (
-              <div className={cn("flex flex-col gap-2")}>
-                <div className="flex items-center">
-                  <Label htmlFor="password">Password</Label>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (step === 1) successEmailStep();
+              if (step === 2) successNameStep();
+              if (step === 3) successPasswordStep();
+            }}
+          >
+            <div className="flex flex-col gap-2">
+              {step === 1 && (
+                <div className={cn("flex flex-col gap-2")}>
+                  <Label htmlFor="email">Email</Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    placeholder="mcp@example.com"
+                    disabled={isLoading}
+                    autoFocus
+                    value={formData.email}
+                    onKeyDown={(e) => {
+                      if (
+                        e.key === "Enter" &&
+                        e.nativeEvent.isComposing === false
+                      ) {
+                        successEmailStep();
+                      }
+                    }}
+                    onChange={(e) => setFormData({ email: e.target.value })}
+                    required
+                  />
                 </div>
-                <Input
-                  id="password"
-                  type="password"
-                  placeholder="********"
+              )}
+              {step === 2 && (
+                <div className={cn("flex flex-col gap-2")}>
+                  <Label htmlFor="name">Full Name</Label>
+                  <Input
+                    id="name"
+                    type="text"
+                    placeholder="Cgoing"
+                    disabled={isLoading}
+                    autoFocus
+                    value={formData.name}
+                    onKeyDown={(e) => {
+                      if (
+                        e.key === "Enter" &&
+                        e.nativeEvent.isComposing === false
+                      ) {
+                        successNameStep();
+                      }
+                    }}
+                    onChange={(e) => setFormData({ name: e.target.value })}
+                    required
+                  />
+                </div>
+              )}
+              {step === 3 && (
+                <div className={cn("flex flex-col gap-2")}>
+                  <div className="flex items-center">
+                    <Label htmlFor="password">Password</Label>
+                  </div>
+                  <Input
+                    id="password"
+                    type="password"
+                    placeholder="********"
+                    disabled={isLoading}
+                    autoFocus
+                    value={formData.password}
+                    onKeyDown={(e) => {
+                      if (
+                        e.key === "Enter" &&
+                        e.nativeEvent.isComposing === false
+                      ) {
+                        successPasswordStep();
+                      }
+                    }}
+                    onChange={(e) => setFormData({ password: e.target.value })}
+                    required
+                  />
+                </div>
+              )}
+              <p className="text-muted-foreground text-xs mb-6">
+                {steps[step - 1]}
+              </p>
+              <div className="flex gap-2">
+                <Button
+                  type="button"
                   disabled={isLoading}
-                  autoFocus
-                  value={formData.password}
-                  onKeyDown={(e) => {
-                    if (
-                      e.key === "Enter" &&
-                      e.nativeEvent.isComposing === false
-                    ) {
-                      successPasswordStep();
-                    }
-                  }}
-                  onChange={(e) => setFormData({ password: e.target.value })}
-                  required
-                />
+                  className={cn(step === 1 && "opacity-0", "w-1/2")}
+                  variant="ghost"
+                  onClick={backStep}
+                >
+                  <ChevronLeft className="size-4" />
+                  {t("Common.back")}
+                </Button>
+                <Button type="submit" disabled={isLoading} className="w-1/2">
+                  {step === 3
+                    ? t("Auth.SignUp.createAccount")
+                    : t("Common.next")}
+                  {isLoading && <Loader className="size-4 ml-2" />}
+                </Button>
               </div>
-            )}
-            <p className="text-muted-foreground text-xs mb-6">
-              {steps[step - 1]}
-            </p>
-            <div className="flex gap-2">
-              <Button
-                disabled={isLoading}
-                className={cn(step === 1 && "opacity-0", "w-1/2")}
-                variant="ghost"
-                onClick={backStep}
-              >
-                <ChevronLeft className="size-4" />
-                {t("Common.back")}
-              </Button>
-              <Button
-                disabled={isLoading}
-                className="w-1/2"
-                onClick={() => {
-                  if (step === 1) successEmailStep();
-                  if (step === 2) successNameStep();
-                  if (step === 3) successPasswordStep();
-                }}
-              >
-                {step === 3 ? t("Auth.SignUp.createAccount") : t("Common.next")}
-                {isLoading && <Loader className="size-4 ml-2" />}
-              </Button>
             </div>
-          </div>
+          </form>
         </CardContent>
       </Card>
     </div>

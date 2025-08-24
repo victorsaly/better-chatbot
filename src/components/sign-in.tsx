@@ -80,7 +80,13 @@ export default function SignIn({
         </CardHeader>
         <CardContent className="flex flex-col">
           {emailAndPasswordEnabled && (
-            <div className="flex flex-col gap-6">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                emailAndPasswordSignIn();
+              }}
+              className="flex flex-col gap-6"
+            >
               <div className="grid gap-2">
                 <Label htmlFor="email">Email</Label>
                 <Input
@@ -113,18 +119,14 @@ export default function SignIn({
                   required
                 />
               </div>
-              <Button
-                className="w-full"
-                onClick={emailAndPasswordSignIn}
-                disabled={loading}
-              >
+              <Button type="submit" className="w-full" disabled={loading}>
                 {loading ? (
                   <Loader className="size-4 animate-spin ml-1" />
                 ) : (
                   t("signIn")
                 )}
               </Button>
-            </div>
+            </form>
           )}
           {socialAuthenticationProviders.length > 0 && (
             <>

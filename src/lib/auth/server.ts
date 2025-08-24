@@ -2,16 +2,17 @@ import "server-only";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
-import { pgDb } from "lib/db/pg/db.pg";
+import { sqliteDb } from "lib/db/sqlite/db.sqlite";
 import { headers } from "next/headers";
 import { toast } from "sonner";
 import {
-  AccountSchema,
-  SessionSchema,
-  UserSchema,
-  VerificationSchema,
-} from "lib/db/pg/schema.pg";
+  users,
+  sessions,
+  accounts,
+  verifications,
+} from "lib/db/sqlite/schema.sqlite";
 import { getAuthConfig } from "./config";
+import { generateUUID } from "lib/utils";
 
 import logger from "logger";
 import { redirect } from "next/navigation";
@@ -25,18 +26,20 @@ const {
 export const auth = betterAuth({
   plugins: [nextCookies()],
   baseURL: process.env.NEXT_PUBLIC_BASE_URL,
-  database: drizzleAdapter(pgDb, {
-    provider: "pg",
+  database: drizzleAdapter(sqliteDb, {
+    provider: "sqlite",
     schema: {
-      user: UserSchema,
-      session: SessionSchema,
-      account: AccountSchema,
-      verification: VerificationSchema,
+      user: users,
+      session: sessions,
+      account: accounts,
+      verification: verifications,
     },
   }),
   emailAndPassword: {
     enabled: emailAndPasswordEnabled,
     disableSignUp: !signUpEnabled,
+    requireEmailVerification: false,
+    sendEmailVerificationOnSignUp: false,
   },
   session: {
     cookieCache: {
@@ -53,7 +56,7 @@ export const auth = betterAuth({
         ? false
         : process.env.NODE_ENV === "production",
     database: {
-      generateId: false,
+      generateId: () => generateUUID(),
     },
   },
   account: {

@@ -12,9 +12,47 @@ import {
   VerificationSchema,
 } from "lib/db/pg/schema.pg";
 import { getAuthConfig } from "./config";
+import { getDatabaseType } from "lib/db/config";
+
+// Import SQLite dependencies
+import { sqliteDb } from "lib/db/sqlite/db.sqlite";
+import {
+  users,
+  sessions,
+  accounts,
+  verifications,
+} from "lib/db/sqlite/schema.sqlite";
 
 import logger from "logger";
 import { redirect } from "next/navigation";
+
+// Function to get database configuration
+function getDatabaseConfig() {
+  const databaseType = getDatabaseType();
+
+  if (databaseType === "sqlite") {
+    return drizzleAdapter(sqliteDb, {
+      provider: "sqlite",
+      schema: {
+        user: users,
+        session: sessions,
+        account: accounts,
+        verification: verifications,
+      },
+    });
+  }
+
+  // Default PostgreSQL configuration
+  return drizzleAdapter(pgDb, {
+    provider: "pg",
+    schema: {
+      user: UserSchema,
+      session: SessionSchema,
+      account: AccountSchema,
+      verification: VerificationSchema,
+    },
+  });
+}
 
 const {
   emailAndPasswordEnabled,
@@ -25,15 +63,7 @@ const {
 export const auth = betterAuth({
   plugins: [nextCookies()],
   baseURL: process.env.NEXT_PUBLIC_BASE_URL,
-  database: drizzleAdapter(pgDb, {
-    provider: "pg",
-    schema: {
-      user: UserSchema,
-      session: SessionSchema,
-      account: AccountSchema,
-      verification: VerificationSchema,
-    },
-  }),
+  database: getDatabaseConfig(),
   emailAndPassword: {
     enabled: emailAndPasswordEnabled,
     disableSignUp: !signUpEnabled,

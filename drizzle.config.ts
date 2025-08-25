@@ -1,20 +1,26 @@
 import { defineConfig } from "drizzle-kit";
 import "load-env";
 
-const dialect = "postgresql";
+const databaseType = process.env.DATABASE_TYPE || "postgresql";
 
-const url = process.env.POSTGRES_URL!;
+const config =
+  databaseType === "sqlite"
+    ? defineConfig({
+        schema: "./src/lib/db/sqlite/schema.sqlite.ts",
+        out: "./src/lib/db/migrations/sqlite",
+        dialect: "sqlite",
+        dbCredentials: {
+          url: "file:./better-chatbot.db",
+        },
+      })
+    : defineConfig({
+        schema: "./src/lib/db/pg/schema.pg.ts",
+        out: "./src/lib/db/migrations/pg",
+        dialect: "postgresql",
+        migrations: {},
+        dbCredentials: {
+          url: process.env.POSTGRES_URL!,
+        },
+      });
 
-const schema = "./src/lib/db/pg/schema.pg.ts";
-
-const out = "./src/lib/db/migrations/pg";
-
-export default defineConfig({
-  schema,
-  out,
-  dialect,
-  migrations: {},
-  dbCredentials: {
-    url,
-  },
-});
+export default config;

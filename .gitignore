@@ -53,6 +53,13 @@ next-env.d.ts
 
 local-data
 
+# SQLite databases
+*.sqlite
+*.sqlite3
+*.db
+db/
+/database/
+
 .cursorrules
 .cursor
 *.ignore

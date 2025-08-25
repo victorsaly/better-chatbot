@@ -28,7 +28,20 @@ export async function register() {
       const initMCPManager = await import("./lib/ai/mcp/mcp-manager").then(
         (m) => m.initMCPManager,
       );
-      await initMCPManager();
+
+      try {
+        console.log("[instrumentation] Starting MCP initialization...");
+        await initMCPManager();
+        console.log(
+          "[instrumentation] MCP initialization completed successfully",
+        );
+      } catch (error) {
+        console.warn(
+          "[instrumentation] MCP initialization failed:",
+          error instanceof Error ? error.message : String(error),
+        );
+        // Continue without MCP functionality - this is acceptable for basic app functionality
+      }
     }
   }
 }

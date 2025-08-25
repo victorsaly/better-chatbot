@@ -92,7 +92,8 @@ export const sqliteAgentRepository = {
     const [result] = await db
       .update(agents)
       .set({
-        name: agent.name,
+        ...agent,
+        // Override specific fields that need special handling in SQLite
         description: agent.description ?? null,
         icon: agent.icon ? JSON.stringify(agent.icon) : null,
         instructions: JSON.stringify(agent.instructions ?? {}),

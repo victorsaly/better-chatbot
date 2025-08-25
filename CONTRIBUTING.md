@@ -92,9 +92,14 @@ pnpm test:e2e -- tests/agents/agent-visibility.spec.ts --headed
 
 **E2E Test Requirements:**
 
-- PostgreSQL database (use `pnpm docker:pg` for quick setup)
+- **Database**: SQLite (default, no setup required) or PostgreSQL (use `pnpm docker:pg` for quick setup)
 - At least one LLM provider API key (OpenAI, Anthropic, or Google)
 - `BETTER_AUTH_SECRET` environment variable set
+
+**Database Setup for E2E Tests:**
+
+- **SQLite (Recommended)**: No additional setup required. The test database will be created automatically.
+- **PostgreSQL (Optional)**: If you prefer PostgreSQL, run `pnpm docker:pg` to start a local instance and ensure `POSTGRES_URL` is set in your `.env` file.
 
 ---
 

@@ -18,6 +18,7 @@
 • **Voice Assistant** - Realtime voice chat with full MCP tool integration  
 • **Intuitive UX** - Instantly invoke any feature with `@mention`  
 • **Quick Start** - Deploy free with Vercel Deploy button  
+• **Flexible Database** - Works with SQLite (default) or PostgreSQL  
 
 Built with Vercel AI SDK and Next.js, combining the best features of leading AI services into one platform.
 
@@ -38,17 +39,22 @@ npm install -g pnpm
 
 pnpm i
 
-# 4. (Optional) Start a local PostgreSQL instance
+# 4. (Optional) Choose your database
 
+# Option A: Use SQLite (default, no setup required)
+# SQLite is used by default and requires no additional setup.
+# The database file will be created automatically at db/db.sqlite
+
+# Option B: Use PostgreSQL (optional)
 pnpm docker:pg
-
 # If you already have your own PostgreSQL running, you can skip this step.
-# In that case, make sure to update the PostgreSQL URL in your .env file.
+# In that case, make sure to update the POSTGRES_URL in your .env file.
 
 # 5. Enter required information in the .env file
 
 # The .env file is created automatically. Just fill in the required values.
-# For the fastest setup, provide at least one LLM provider's API key (e.g., OPENAI_API_KEY, CLAUDE_API_KEY, GEMINI_API_KEY, etc.) and the PostgreSQL URL you want to use.
+# For the fastest setup, provide at least one LLM provider's API key (e.g., OPENAI_API_KEY, CLAUDE_API_KEY, GEMINI_API_KEY, etc.).
+# Database: SQLite is used by default. If you want to use PostgreSQL, update the POSTGRES_URL in your .env file.
 
 # 6. Start the server
 
@@ -251,7 +257,8 @@ pnpm i
 # Example: The app works with just OPENAI_API_KEY filled in.
 # (The .env file is automatically created when you run pnpm i.)
 
-# 3. Build and start all services (including PostgreSQL) with Docker Compose
+# 3. Build and start all services with Docker Compose
+# Note: Docker Compose version includes PostgreSQL for consistency in containerized environments
 pnpm docker-compose:up
 
 ```
@@ -261,14 +268,20 @@ pnpm docker-compose:up
 ```bash
 pnpm i
 
-#(Optional) Start a local PostgreSQL instance
+# (Optional) Choose your database
+# Option A: Use SQLite (default, no setup required)
+# SQLite is used by default and requires no additional setup.
+# The database file will be created automatically at db/db.sqlite
+
+# Option B: Use PostgreSQL (optional)
 # If you already have your own PostgreSQL running, you can skip this step.
-# In that case, make sure to update the PostgreSQL URL in your .env file.
+# In that case, make sure to update the POSTGRES_URL in your .env file.
 pnpm docker:pg
 
 # Enter required information in the .env file
 # The .env file is created automatically. Just fill in the required values.
-# For the fastest setup, provide at least one LLM provider's API key (e.g., OPENAI_API_KEY, CLAUDE_API_KEY, GEMINI_API_KEY, etc.) and the PostgreSQL URL you want to use.
+# For the fastest setup, provide at least one LLM provider's API key (e.g., OPENAI_API_KEY, CLAUDE_API_KEY, GEMINI_API_KEY, etc.).
+# Database: SQLite is used by default. If you want to use PostgreSQL, update the POSTGRES_URL in your .env file.
 
 pnpm build:local && pnpm start
 
@@ -305,8 +318,10 @@ BETTER_AUTH_SECRET=****
 BETTER_AUTH_URL=
 
 # === Database ===
+# SQLite is used by default (db/db.sqlite) - no configuration needed
+# To use PostgreSQL instead, uncomment and configure the line below:
+# POSTGRES_URL=postgres://your_username:your_password@localhost:5432/your_database_name
 # If you don't have PostgreSQL running locally, start it with: pnpm docker:pg
-POSTGRES_URL=postgres://your_username:your_password@localhost:5432/your_database_name
 
 # (Optional)
 # === Tools ===

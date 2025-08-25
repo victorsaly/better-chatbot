@@ -83,7 +83,7 @@ export const auth = betterAuth({
         ? false
         : process.env.NODE_ENV === "production",
     database: {
-      generateId: false,
+      generateId: () => crypto.randomUUID(),
     },
   },
   account: {
